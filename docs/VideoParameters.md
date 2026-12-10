@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **include_last_frame** | **boolean** |  | [optional] [default to undefined]
 **motion_intensity** | **number** |  | [optional] [default to undefined]
 **negative_prompt** | **string** |  | [optional] [default to undefined]
+**operation** | **string** |  | [optional] [default to undefined]
 **seed** | **number** |  | [optional] [default to undefined]
 **watermark** | **boolean** |  | [optional] [default to undefined]
 
@@ -38,6 +39,7 @@ const instance: VideoParameters = {
     include_last_frame,
     motion_intensity,
     negative_prompt,
+    operation,
     seed,
     watermark,
 };

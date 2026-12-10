@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **currency** | **string** |  | [optional] [default to undefined]
 **duration_seconds** | **number** |  | [optional] [default to undefined]
 **input_characters** | **number** |  | [optional] [default to undefined]
+**input_duration_seconds** | **number** |  | [optional] [default to undefined]
 **input_tokens** | **number** |  | [optional] [default to undefined]
 **output_count** | **number** |  | [optional] [default to undefined]
 **output_tokens** | **number** |  | [optional] [default to undefined]
@@ -27,6 +28,7 @@ const instance: Usage = {
     currency,
     duration_seconds,
     input_characters,
+    input_duration_seconds,
     input_tokens,
     output_count,
     output_tokens,

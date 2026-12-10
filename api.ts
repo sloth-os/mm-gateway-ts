@@ -1089,6 +1089,7 @@ export interface Usage {
     'currency'?: UsageCurrencyEnum | null;
     'duration_seconds'?: number | null;
     'input_characters'?: number | null;
+    'input_duration_seconds'?: number | null;
     'input_tokens'?: number | null;
     'output_count'?: number | null;
     'output_tokens'?: number | null;
@@ -1236,6 +1237,7 @@ export interface VideoParameters {
     'include_last_frame'?: boolean | null;
     'motion_intensity'?: number | null;
     'negative_prompt'?: string | null;
+    'operation'?: VideoParametersOperationEnum | null;
     'seed'?: number | null;
     'watermark'?: boolean | null;
 }
@@ -1246,6 +1248,13 @@ export const VideoParametersCameraMotionEnum = {
 } as const;
 
 export type VideoParametersCameraMotionEnum = typeof VideoParametersCameraMotionEnum[keyof typeof VideoParametersCameraMotionEnum];
+export const VideoParametersOperationEnum = {
+    Generate: 'generate',
+    Edit: 'edit',
+    Extend: 'extend',
+} as const;
+
+export type VideoParametersOperationEnum = typeof VideoParametersOperationEnum[keyof typeof VideoParametersOperationEnum];
 
 export interface VideoRequest {
     /**
