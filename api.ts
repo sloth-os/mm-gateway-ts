@@ -1085,6 +1085,9 @@ export interface Usage {
     [key: string]: any;
 
     'cost'?: number | null;
+    /**
+     * `provider`: the provider reported the cost; `usage`: what the task reports it made (a video\'s seconds, and the seconds of input video it read) at the model\'s list price for its size; `estimate`: the routing estimate.
+     */
     'cost_source'?: UsageCostSourceEnum | null;
     'currency'?: UsageCurrencyEnum | null;
     'duration_seconds'?: number | null;
@@ -1098,6 +1101,7 @@ export interface Usage {
 
 export const UsageCostSourceEnum = {
     Provider: 'provider',
+    Usage: 'usage',
     Estimate: 'estimate',
 } as const;
 
