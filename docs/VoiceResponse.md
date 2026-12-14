@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **model** | **string** |  | [optional] [default to undefined]
 **name** | **string** |  | [default to undefined]
 **object** | **string** |  | [optional] [default to ObjectEnum_Voice]
+**preview** | [**AudioOutput**](AudioOutput.md) | A short sample of the new voice, when its provider returns one (omitted from lists). | [optional] [default to undefined]
 **routing** | [**RoutingInfo**](RoutingInfo.md) |  | [optional] [default to undefined]
 **status** | **string** |  | [default to undefined]
 **usage** | [**Usage**](Usage.md) |  | [optional] [default to undefined]
@@ -36,6 +37,7 @@ const instance: VoiceResponse = {
     model,
     name,
     object,
+    preview,
     routing,
     status,
     usage,

@@ -1341,6 +1341,36 @@ export const VoiceConsentGrantedEnum = {
 
 export type VoiceConsentGrantedEnum = typeof VoiceConsentGrantedEnum[keyof typeof VoiceConsentGrantedEnum];
 
+export interface VoiceDesignParameters {
+    /**
+     * ISO 639 language code, optionally with a region (`en`, `en-GB`).
+     */
+    'language'?: string | null;
+    'name': string;
+    /**
+     * What the designed voice reads in its preview. MiniMax (up to 500 characters) and DashScope (15-200) require it, ElevenLabs takes 100-1,000 or writes its own, and Gemini writes its own and accepts none.
+     */
+    'preview_text'?: string | null;
+}
+/**
+ * Create a voice from a description: no recording of a real person, so no consent.
+ */
+export interface VoiceDesignRequest {
+    /**
+     * The voice description, in text parts.
+     */
+    'input': Array<TextInput>;
+    /**
+     * Client-owned metadata returned unchanged with the task.
+     */
+    'metadata'?: { [key: string]: any; };
+    /**
+     * Model id returned by GET /v1/models, or omit / set to `auto` to let the gateway auto-route to a backend whose limits fit the request\'s input (modalities, dimensions, duration, ...).
+     */
+    'model'?: string | null;
+    'parameters': VoiceDesignParameters;
+    'routing'?: RoutingDirective | null;
+}
 export interface VoiceListResponse {
     [key: string]: any;
 
@@ -1356,7 +1386,19 @@ export type VoiceListResponseObjectEnum = typeof VoiceListResponseObjectEnum[key
 
 export interface VoiceParameters {
     'description'?: string | null;
+    /**
+     * ISO 639 language code, optionally with a region (`en`, `en-GB`).
+     */
+    'language'?: string | null;
     'name': string;
+    /**
+     * Level the sample\'s loudness before cloning.
+     */
+    'normalize_volume'?: boolean | null;
+    /**
+     * Text the new voice reads once, returned as the voice\'s `preview` (billed as speech).
+     */
+    'preview_text'?: string | null;
     'remove_background_noise'?: boolean | null;
 }
 export interface VoiceResponse {
@@ -1372,6 +1414,10 @@ export interface VoiceResponse {
     'model'?: string | null;
     'name': string;
     'object'?: VoiceResponseObjectEnum;
+    /**
+     * A short sample of the new voice, when its provider returns one (omitted from lists).
+     */
+    'preview'?: AudioOutput | null;
     'routing'?: RoutingInfo | null;
     'status': VoiceResponseStatusEnum;
     'usage'?: Usage | null;
@@ -1381,6 +1427,7 @@ export interface VoiceResponse {
 export const VoiceResponseKindEnum = {
     Preset: 'preset',
     Cloned: 'cloned',
+    Designed: 'designed',
 } as const;
 
 export type VoiceResponseKindEnum = typeof VoiceResponseKindEnum[keyof typeof VoiceResponseKindEnum];
@@ -1401,6 +1448,14 @@ export const VoiceResponseStatusEnum = {
 export type VoiceResponseStatusEnum = typeof VoiceResponseStatusEnum[keyof typeof VoiceResponseStatusEnum];
 
 export interface VoiceSampleInput {
+    /**
+     * `sample`: a recording of the speaker to clone. `prompt`: one short extra clip of the same speaker, with its `transcript`, that steers similarity and stability (MiniMax: under 8 s).
+     */
+    'role'?: VoiceSampleInputRoleEnum;
+    /**
+     * What the clip says. On a `sample`, providers that check it (MiniMax: up to 200 characters) reject a recording whose speech does not match; a `prompt` clip requires it.
+     */
+    'transcript'?: string | null;
     'type': VoiceSampleInputTypeEnum;
     /**
      * Absolute media URI. Inline media uses a base64 data URI.
@@ -1408,6 +1463,12 @@ export interface VoiceSampleInput {
     'uri': string;
 }
 
+export const VoiceSampleInputRoleEnum = {
+    Sample: 'sample',
+    Prompt: 'prompt',
+} as const;
+
+export type VoiceSampleInputRoleEnum = typeof VoiceSampleInputRoleEnum[keyof typeof VoiceSampleInputRoleEnum];
 export const VoiceSampleInputTypeEnum = {
     Audio: 'audio',
 } as const;
@@ -1508,6 +1569,49 @@ export const AudioApiAxiosParamCreator = function (configuration?: Configuration
         },
         /**
          * 
+         * @summary Design a reusable voice from a description
+         * @param {VoiceDesignRequest} voiceDesignRequest 
+         * @param {string | null} [idempotencyKey] Client-generated key used to safely retry this create request. Reuse with a different body returns 409.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createVoiceDesign: async (voiceDesignRequest: VoiceDesignRequest, idempotencyKey?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'voiceDesignRequest' is not null or undefined
+            assertParamExists('createVoiceDesign', 'voiceDesignRequest', voiceDesignRequest)
+            const localVarPath = `/v1/voices/designs`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json,application/problem+json';
+
+            if (idempotencyKey != null) {
+                localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
+            }
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(voiceDesignRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary Estimate a speech request
          * @param {AudioRequest} audioRequest 
          * @param {*} [options] Override http request option.
@@ -1586,6 +1690,45 @@ export const AudioApiAxiosParamCreator = function (configuration?: Configuration
         },
         /**
          * 
+         * @summary Estimate voice design
+         * @param {VoiceDesignRequest} voiceDesignRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        estimateVoiceDesign: async (voiceDesignRequest: VoiceDesignRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'voiceDesignRequest' is not null or undefined
+            assertParamExists('estimateVoiceDesign', 'voiceDesignRequest', voiceDesignRequest)
+            const localVarPath = `/v1/voices/designs/estimate`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json,application/problem+json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(voiceDesignRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary Retrieve a speech task
          * @param {string} audioId Opaque speech task id.
          * @param {string | null} [ifNoneMatch] Previously returned ETag; unchanged resources return 304.
@@ -1628,7 +1771,7 @@ export const AudioApiAxiosParamCreator = function (configuration?: Configuration
         },
         /**
          * 
-         * @summary Retrieve a voice or clone task
+         * @summary Retrieve a voice, or its clone or design task
          * @param {string} voiceId Gateway voice id.
          * @param {string | null} [ifNoneMatch] Previously returned ETag; unchanged resources return 304.
          * @param {*} [options] Override http request option.
@@ -1745,6 +1888,20 @@ export const AudioApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @summary Design a reusable voice from a description
+         * @param {VoiceDesignRequest} voiceDesignRequest 
+         * @param {string | null} [idempotencyKey] Client-generated key used to safely retry this create request. Reuse with a different body returns 409.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async createVoiceDesign(voiceDesignRequest: VoiceDesignRequest, idempotencyKey?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<VoiceResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.createVoiceDesign(voiceDesignRequest, idempotencyKey, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AudioApi.createVoiceDesign']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @summary Estimate a speech request
          * @param {AudioRequest} audioRequest 
          * @param {*} [options] Override http request option.
@@ -1771,6 +1928,19 @@ export const AudioApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @summary Estimate voice design
+         * @param {VoiceDesignRequest} voiceDesignRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async estimateVoiceDesign(voiceDesignRequest: VoiceDesignRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EstimateResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.estimateVoiceDesign(voiceDesignRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AudioApi.estimateVoiceDesign']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @summary Retrieve a speech task
          * @param {string} audioId Opaque speech task id.
          * @param {string | null} [ifNoneMatch] Previously returned ETag; unchanged resources return 304.
@@ -1785,7 +1955,7 @@ export const AudioApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary Retrieve a voice or clone task
+         * @summary Retrieve a voice, or its clone or design task
          * @param {string} voiceId Gateway voice id.
          * @param {string | null} [ifNoneMatch] Previously returned ETag; unchanged resources return 304.
          * @param {*} [options] Override http request option.
@@ -1843,6 +2013,17 @@ export const AudioApiFactory = function (configuration?: Configuration, basePath
         },
         /**
          * 
+         * @summary Design a reusable voice from a description
+         * @param {VoiceDesignRequest} voiceDesignRequest 
+         * @param {string | null} [idempotencyKey] Client-generated key used to safely retry this create request. Reuse with a different body returns 409.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createVoiceDesign(voiceDesignRequest: VoiceDesignRequest, idempotencyKey?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<VoiceResponse> {
+            return localVarFp.createVoiceDesign(voiceDesignRequest, idempotencyKey, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary Estimate a speech request
          * @param {AudioRequest} audioRequest 
          * @param {*} [options] Override http request option.
@@ -1863,6 +2044,16 @@ export const AudioApiFactory = function (configuration?: Configuration, basePath
         },
         /**
          * 
+         * @summary Estimate voice design
+         * @param {VoiceDesignRequest} voiceDesignRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        estimateVoiceDesign(voiceDesignRequest: VoiceDesignRequest, options?: RawAxiosRequestConfig): AxiosPromise<EstimateResponse> {
+            return localVarFp.estimateVoiceDesign(voiceDesignRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary Retrieve a speech task
          * @param {string} audioId Opaque speech task id.
          * @param {string | null} [ifNoneMatch] Previously returned ETag; unchanged resources return 304.
@@ -1874,7 +2065,7 @@ export const AudioApiFactory = function (configuration?: Configuration, basePath
         },
         /**
          * 
-         * @summary Retrieve a voice or clone task
+         * @summary Retrieve a voice, or its clone or design task
          * @param {string} voiceId Gateway voice id.
          * @param {string | null} [ifNoneMatch] Previously returned ETag; unchanged resources return 304.
          * @param {*} [options] Override http request option.
@@ -1926,6 +2117,18 @@ export class AudioApi extends BaseAPI {
 
     /**
      * 
+     * @summary Design a reusable voice from a description
+     * @param {VoiceDesignRequest} voiceDesignRequest 
+     * @param {string | null} [idempotencyKey] Client-generated key used to safely retry this create request. Reuse with a different body returns 409.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public createVoiceDesign(voiceDesignRequest: VoiceDesignRequest, idempotencyKey?: string | null, options?: RawAxiosRequestConfig) {
+        return AudioApiFp(this.configuration).createVoiceDesign(voiceDesignRequest, idempotencyKey, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @summary Estimate a speech request
      * @param {AudioRequest} audioRequest 
      * @param {*} [options] Override http request option.
@@ -1948,6 +2151,17 @@ export class AudioApi extends BaseAPI {
 
     /**
      * 
+     * @summary Estimate voice design
+     * @param {VoiceDesignRequest} voiceDesignRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public estimateVoiceDesign(voiceDesignRequest: VoiceDesignRequest, options?: RawAxiosRequestConfig) {
+        return AudioApiFp(this.configuration).estimateVoiceDesign(voiceDesignRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @summary Retrieve a speech task
      * @param {string} audioId Opaque speech task id.
      * @param {string | null} [ifNoneMatch] Previously returned ETag; unchanged resources return 304.
@@ -1960,7 +2174,7 @@ export class AudioApi extends BaseAPI {
 
     /**
      * 
-     * @summary Retrieve a voice or clone task
+     * @summary Retrieve a voice, or its clone or design task
      * @param {string} voiceId Gateway voice id.
      * @param {string | null} [ifNoneMatch] Previously returned ETag; unchanged resources return 304.
      * @param {*} [options] Override http request option.

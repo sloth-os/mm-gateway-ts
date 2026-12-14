@@ -93,6 +93,8 @@ docs/VideoTaskResponse.md
 docs/VideosApi.md
 docs/VoiceCloneRequest.md
 docs/VoiceConsent.md
+docs/VoiceDesignParameters.md
+docs/VoiceDesignRequest.md
 docs/VoiceListResponse.md
 docs/VoiceParameters.md
 docs/VoiceResponse.md
