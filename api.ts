@@ -1348,7 +1348,7 @@ export interface VoiceDesignParameters {
     'language'?: string | null;
     'name': string;
     /**
-     * What the designed voice reads in its preview. MiniMax (up to 500 characters) and DashScope (15-200) require it, ElevenLabs takes 100-1,000 or writes its own, and Gemini writes its own and accepts none.
+     * What the designed voice reads in its preview. MiniMax (up to 500 characters) and DashScope (15-200) require it, ElevenLabs takes 100-1,000 and Fish Audio up to 150 or writes its own, and Gemini writes its own and accepts none.
      */
     'preview_text'?: string | null;
 }
