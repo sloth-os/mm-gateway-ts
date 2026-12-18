@@ -79,6 +79,14 @@ docs/RoutingInfo.md
 docs/SelectionHealth.md
 docs/TaskError.md
 docs/TextInput.md
+docs/TranscriptSegment.md
+docs/TranscriptWord.md
+docs/TranscriptionApi.md
+docs/TranscriptionAudioInput.md
+docs/TranscriptionOutput.md
+docs/TranscriptionParameters.md
+docs/TranscriptionRequest.md
+docs/TranscriptionTaskResponse.md
 docs/Usage.md
 docs/UsageApi.md
 docs/UsagePeriod.md

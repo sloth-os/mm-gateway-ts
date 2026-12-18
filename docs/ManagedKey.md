@@ -14,6 +14,8 @@ Name | Type | Description | Notes
 **default_image_tag** | **string** |  | [optional] [default to undefined]
 **default_music_backend** | **string** |  | [optional] [default to undefined]
 **default_music_tag** | **string** |  | [optional] [default to undefined]
+**default_transcription_backend** | **string** |  | [optional] [default to undefined]
+**default_transcription_tag** | **string** |  | [optional] [default to undefined]
 **default_video_backend** | **string** |  | [optional] [default to undefined]
 **default_video_tag** | **string** |  | [optional] [default to undefined]
 **deny_tags** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
@@ -37,6 +39,8 @@ const instance: ManagedKey = {
     default_image_tag,
     default_music_backend,
     default_music_tag,
+    default_transcription_backend,
+    default_transcription_tag,
     default_video_backend,
     default_video_tag,
     deny_tags,

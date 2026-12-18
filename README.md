@@ -97,6 +97,9 @@ Class | Method | HTTP request | Description
 *ProxyApi* | [**proxyRequestPatch**](docs/ProxyApi.md#proxyrequestpatch) | **PATCH** /proxy/{domain}/{path} | Forward a request through a domain-matched proxy
 *ProxyApi* | [**proxyRequestPost**](docs/ProxyApi.md#proxyrequestpost) | **POST** /proxy/{domain}/{path} | Forward a request through a domain-matched proxy
 *ProxyApi* | [**proxyRequestPut**](docs/ProxyApi.md#proxyrequestput) | **PUT** /proxy/{domain}/{path} | Forward a request through a domain-matched proxy
+*TranscriptionApi* | [**createTranscription**](docs/TranscriptionApi.md#createtranscription) | **POST** /v1/transcriptions | Create a transcription task
+*TranscriptionApi* | [**estimateTranscription**](docs/TranscriptionApi.md#estimatetranscription) | **POST** /v1/transcriptions/estimate | Estimate a transcription request
+*TranscriptionApi* | [**getTranscription**](docs/TranscriptionApi.md#gettranscription) | **GET** /v1/transcriptions/{transcription_id} | Retrieve a transcription task
 *UsageApi* | [**getUsage**](docs/UsageApi.md#getusage) | **GET** /v1/usage | Spend and budgets of the authenticated key
 *VideosApi* | [**createVideo**](docs/VideosApi.md#createvideo) | **POST** /v1/videos | Create a video task
 *VideosApi* | [**estimateVideo**](docs/VideosApi.md#estimatevideo) | **POST** /v1/videos/estimate | Estimate a video request
@@ -172,6 +175,13 @@ Class | Method | HTTP request | Description
  - [SelectionHealth](docs/SelectionHealth.md)
  - [TaskError](docs/TaskError.md)
  - [TextInput](docs/TextInput.md)
+ - [TranscriptSegment](docs/TranscriptSegment.md)
+ - [TranscriptWord](docs/TranscriptWord.md)
+ - [TranscriptionAudioInput](docs/TranscriptionAudioInput.md)
+ - [TranscriptionOutput](docs/TranscriptionOutput.md)
+ - [TranscriptionParameters](docs/TranscriptionParameters.md)
+ - [TranscriptionRequest](docs/TranscriptionRequest.md)
+ - [TranscriptionTaskResponse](docs/TranscriptionTaskResponse.md)
  - [Usage](docs/Usage.md)
  - [UsagePeriod](docs/UsagePeriod.md)
  - [UsageResponse](docs/UsageResponse.md)

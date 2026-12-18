@@ -1,7 +1,7 @@
 /* tslint:disable */
 /**
  * mm-gateway
- * Provider-neutral image, video, music, speech and voice cloning gateway.
+ * Provider-neutral image, video, music, speech, voice cloning and transcription gateway.
  *
  * The version of the OpenAPI document: 0.1.0
  * 

@@ -637,7 +637,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new ManagementApi(configuration);
 
-let modality: 'image' | 'video' | 'music' | 'audio' | 'voice'; // (optional) (default to undefined)
+let modality: 'image' | 'video' | 'music' | 'audio' | 'voice' | 'transcription'; // (optional) (default to undefined)
 let status: 'pending' | 'running' | 'succeeded' | 'failed' | 'cancelled' | 'expired'; // (optional) (default to undefined)
 let keyId: string; // (optional) (default to undefined)
 let backend: string; // (optional) (default to undefined)
@@ -658,7 +658,7 @@ const { status, data } = await apiInstance.listManagementTasks(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **modality** | [**&#39;image&#39; | &#39;video&#39; | &#39;music&#39; | &#39;audio&#39; | &#39;voice&#39;**]**Array<&#39;image&#39; &#124; &#39;video&#39; &#124; &#39;music&#39; &#124; &#39;audio&#39; &#124; &#39;voice&#39;>** |  | (optional) defaults to undefined|
+| **modality** | [**&#39;image&#39; | &#39;video&#39; | &#39;music&#39; | &#39;audio&#39; | &#39;voice&#39; | &#39;transcription&#39;**]**Array<&#39;image&#39; &#124; &#39;video&#39; &#124; &#39;music&#39; &#124; &#39;audio&#39; &#124; &#39;voice&#39; &#124; &#39;transcription&#39;>** |  | (optional) defaults to undefined|
 | **status** | [**&#39;pending&#39; | &#39;running&#39; | &#39;succeeded&#39; | &#39;failed&#39; | &#39;cancelled&#39; | &#39;expired&#39;**]**Array<&#39;pending&#39; &#124; &#39;running&#39; &#124; &#39;succeeded&#39; &#124; &#39;failed&#39; &#124; &#39;cancelled&#39; &#124; &#39;expired&#39;>** |  | (optional) defaults to undefined|
 | **keyId** | [**string**] |  | (optional) defaults to undefined|
 | **backend** | [**string**] |  | (optional) defaults to undefined|

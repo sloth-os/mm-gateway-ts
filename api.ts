@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * mm-gateway
- * Provider-neutral image, video, music, speech and voice cloning gateway.
+ * Provider-neutral image, video, music, speech, voice cloning and transcription gateway.
  *
  * The version of the OpenAPI document: 0.1.0
  * 
@@ -183,6 +183,7 @@ export const DiscoveredModelModalitiesEnum = {
     Video: 'video',
     Music: 'music',
     Audio: 'audio',
+    Transcription: 'transcription',
 } as const;
 
 export type DiscoveredModelModalitiesEnum = typeof DiscoveredModelModalitiesEnum[keyof typeof DiscoveredModelModalitiesEnum];
@@ -233,6 +234,7 @@ export const EstimateResponseModalityEnum = {
     Video: 'video',
     Music: 'music',
     Audio: 'audio',
+    Transcription: 'transcription',
 } as const;
 
 export type EstimateResponseModalityEnum = typeof EstimateResponseModalityEnum[keyof typeof EstimateResponseModalityEnum];
@@ -440,6 +442,8 @@ export interface ManagedKey {
     'default_image_tag'?: string | null;
     'default_music_backend'?: string | null;
     'default_music_tag'?: string | null;
+    'default_transcription_backend'?: string | null;
+    'default_transcription_tag'?: string | null;
     'default_video_backend'?: string | null;
     'default_video_tag'?: string | null;
     'deny_tags'?: Array<string>;
@@ -501,6 +505,7 @@ export const ManagedTaskModalityEnum = {
     Music: 'music',
     Audio: 'audio',
     Voice: 'voice',
+    Transcription: 'transcription',
 } as const;
 
 export type ManagedTaskModalityEnum = typeof ManagedTaskModalityEnum[keyof typeof ManagedTaskModalityEnum];
@@ -610,6 +615,7 @@ export const ModelEntryModalityEnum = {
     Video: 'video',
     Music: 'music',
     Audio: 'audio',
+    Transcription: 'transcription',
 } as const;
 
 export type ModelEntryModalityEnum = typeof ModelEntryModalityEnum[keyof typeof ModelEntryModalityEnum];
@@ -639,6 +645,7 @@ export const ModelLimitsEntryModalityEnum = {
     Video: 'video',
     Music: 'music',
     Audio: 'audio',
+    Transcription: 'transcription',
 } as const;
 
 export type ModelLimitsEntryModalityEnum = typeof ModelLimitsEntryModalityEnum[keyof typeof ModelLimitsEntryModalityEnum];
@@ -688,6 +695,7 @@ export const ModelSpendModalityEnum = {
     Video: 'video',
     Music: 'music',
     Audio: 'audio',
+    Transcription: 'transcription',
 } as const;
 
 export type ModelSpendModalityEnum = typeof ModelSpendModalityEnum[keyof typeof ModelSpendModalityEnum];
@@ -1077,6 +1085,151 @@ export const TextInputTypeEnum = {
 } as const;
 
 export type TextInputTypeEnum = typeof TextInputTypeEnum[keyof typeof TextInputTypeEnum];
+
+export interface TranscriptSegment {
+    [key: string]: any;
+
+    'end_seconds'?: number | null;
+    'speaker'?: string | null;
+    'start_seconds'?: number | null;
+    'text': string;
+}
+export interface TranscriptWord {
+    [key: string]: any;
+
+    /**
+     * 0-1, where the provider reports it.
+     */
+    'confidence'?: number | null;
+    'end_seconds'?: number | null;
+    'speaker'?: string | null;
+    'start_seconds'?: number | null;
+    'text': string;
+}
+export interface TranscriptionAudioInput {
+    /**
+     * The recording\'s length in seconds, when known. The gateway measures inline WAV, MP3, FLAC, Ogg and MP4/M4A recordings itself. The length rules out models whose limit it exceeds and prices the estimate; the provider\'s reported length settles the cost.
+     */
+    'duration_seconds'?: number | null;
+    'type': TranscriptionAudioInputTypeEnum;
+    /**
+     * The recording: an HTTP(S) URL, or a base64 audio (or video) data URI of up to 100 MiB.
+     */
+    'uri': string;
+}
+
+export const TranscriptionAudioInputTypeEnum = {
+    Audio: 'audio',
+} as const;
+
+export type TranscriptionAudioInputTypeEnum = typeof TranscriptionAudioInputTypeEnum[keyof typeof TranscriptionAudioInputTypeEnum];
+
+export interface TranscriptionOutput {
+    [key: string]: any;
+
+    /**
+     * The recording\'s length.
+     */
+    'duration_seconds'?: number | null;
+    /**
+     * The language spoken, as the provider detected or was told.
+     */
+    'language'?: string | null;
+    /**
+     * With `timestamps` or `diarization`: the transcript in timed segments.
+     */
+    'segments'?: Array<TranscriptSegment> | null;
+    /**
+     * The whole transcript.
+     */
+    'text': string;
+    /**
+     * With `timestamps: word`: each word, timed.
+     */
+    'words'?: Array<TranscriptWord> | null;
+}
+export interface TranscriptionParameters {
+    /**
+     * Label each segment (and word) with its speaker (`speaker_0`, `speaker_1`, ...).
+     */
+    'diarization'?: boolean | null;
+    /**
+     * Words and phrases to recognize: names, products, jargon.
+     */
+    'keyterms'?: Array<string> | null;
+    /**
+     * ISO 639 language code, optionally with a region (`en`, `en-GB`).
+     */
+    'language'?: string | null;
+    /**
+     * The most speakers to tell apart; needs `diarization`.
+     */
+    'max_speakers'?: number | null;
+    /**
+     * Context for the transcript: the topic, names and their spelling, or the style to follow.
+     */
+    'prompt'?: string | null;
+    /**
+     * `segment`: the transcript in timed segments; `word`: timed segments and words.
+     */
+    'timestamps'?: TranscriptionParametersTimestampsEnum | null;
+}
+
+export const TranscriptionParametersTimestampsEnum = {
+    Segment: 'segment',
+    Word: 'word',
+} as const;
+
+export type TranscriptionParametersTimestampsEnum = typeof TranscriptionParametersTimestampsEnum[keyof typeof TranscriptionParametersTimestampsEnum];
+
+export interface TranscriptionRequest {
+    /**
+     * The one recording to transcribe.
+     */
+    'input': Array<TranscriptionAudioInput>;
+    /**
+     * Client-owned metadata returned unchanged with the task.
+     */
+    'metadata'?: { [key: string]: any; };
+    /**
+     * Model id returned by GET /v1/models, or omit / set to `auto` to let the gateway auto-route to a backend whose limits fit the request\'s input (modalities, dimensions, duration, ...).
+     */
+    'model'?: string | null;
+    'parameters'?: TranscriptionParameters;
+    'routing'?: RoutingDirective | null;
+}
+export interface TranscriptionTaskResponse {
+    [key: string]: any;
+
+    'completed_at'?: string | null;
+    'created_at': string;
+    'error'?: TaskError | null;
+    'id': string;
+    'links': ResourceLinks;
+    'metadata'?: { [key: string]: any; };
+    'model': string;
+    'object'?: TranscriptionTaskResponseObjectEnum;
+    'outputs'?: Array<TranscriptionOutput>;
+    'routing'?: RoutingInfo | null;
+    'status': TranscriptionTaskResponseStatusEnum;
+    'usage'?: Usage | null;
+}
+
+export const TranscriptionTaskResponseObjectEnum = {
+    Transcription: 'transcription',
+} as const;
+
+export type TranscriptionTaskResponseObjectEnum = typeof TranscriptionTaskResponseObjectEnum[keyof typeof TranscriptionTaskResponseObjectEnum];
+export const TranscriptionTaskResponseStatusEnum = {
+    Pending: 'pending',
+    Running: 'running',
+    Succeeded: 'succeeded',
+    Failed: 'failed',
+    Cancelled: 'cancelled',
+    Expired: 'expired',
+} as const;
+
+export type TranscriptionTaskResponseStatusEnum = typeof TranscriptionTaskResponseStatusEnum[keyof typeof TranscriptionTaskResponseStatusEnum];
 
 /**
  * Provider-neutral usage fields shared by all three modalities.
@@ -4073,6 +4226,7 @@ export const ListManagementTasksModalityEnum = {
     Music: 'music',
     Audio: 'audio',
     Voice: 'voice',
+    Transcription: 'transcription',
 } as const;
 export type ListManagementTasksModalityEnum = typeof ListManagementTasksModalityEnum[keyof typeof ListManagementTasksModalityEnum];
 export const ListManagementTasksStatusEnum = {
@@ -4154,7 +4308,7 @@ export const MetaApiAxiosParamCreator = function (configuration?: Configuration)
         /**
          * List usable models with their documented input/output limits.  Use this to pick a model and craft a prompt that fits: each entry\'s ``limits`` carries the input modalities accepted, the max prompt length, the max output count, supported sizes/durations, and per-role support flags (image-to-image, first/last frame, reference audio, lyrics, ...). The same catalogue drives auto-routing when a request omits ``model``.
          * @summary List Model Limits
-         * @param {ListModelLimitsModalityEnum} [modality] Filter models by output modality.
+         * @param {ListModelLimitsModalityEnum} [modality] Filter models by modality (what the model makes; &#x60;transcription&#x60;: transcripts).
          * @param {string | null} [authorization] Bearer token: \&quot;Bearer &lt;api-key&gt;\&quot;.
          * @param {string | null} [xRequestId] Client-supplied request id (echoed back).
          * @param {string | null} [ifNoneMatch] Previously returned ETag; unchanged resources return 304.
@@ -4205,7 +4359,7 @@ export const MetaApiAxiosParamCreator = function (configuration?: Configuration)
         /**
          * 
          * @summary List Models
-         * @param {ListModelsModalityEnum} [modality] Filter models by output modality.
+         * @param {ListModelsModalityEnum} [modality] Filter models by modality (what the model makes; &#x60;transcription&#x60;: transcripts).
          * @param {string | null} [authorization] Bearer token: \&quot;Bearer &lt;api-key&gt;\&quot;.
          * @param {string | null} [xRequestId] Client-supplied request id (echoed back).
          * @param {string | null} [ifNoneMatch] Previously returned ETag; unchanged resources return 304.
@@ -4289,7 +4443,7 @@ export const MetaApiFp = function(configuration?: Configuration) {
         /**
          * List usable models with their documented input/output limits.  Use this to pick a model and craft a prompt that fits: each entry\'s ``limits`` carries the input modalities accepted, the max prompt length, the max output count, supported sizes/durations, and per-role support flags (image-to-image, first/last frame, reference audio, lyrics, ...). The same catalogue drives auto-routing when a request omits ``model``.
          * @summary List Model Limits
-         * @param {ListModelLimitsModalityEnum} [modality] Filter models by output modality.
+         * @param {ListModelLimitsModalityEnum} [modality] Filter models by modality (what the model makes; &#x60;transcription&#x60;: transcripts).
          * @param {string | null} [authorization] Bearer token: \&quot;Bearer &lt;api-key&gt;\&quot;.
          * @param {string | null} [xRequestId] Client-supplied request id (echoed back).
          * @param {string | null} [ifNoneMatch] Previously returned ETag; unchanged resources return 304.
@@ -4305,7 +4459,7 @@ export const MetaApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @summary List Models
-         * @param {ListModelsModalityEnum} [modality] Filter models by output modality.
+         * @param {ListModelsModalityEnum} [modality] Filter models by modality (what the model makes; &#x60;transcription&#x60;: transcripts).
          * @param {string | null} [authorization] Bearer token: \&quot;Bearer &lt;api-key&gt;\&quot;.
          * @param {string | null} [xRequestId] Client-supplied request id (echoed back).
          * @param {string | null} [ifNoneMatch] Previously returned ETag; unchanged resources return 304.
@@ -4348,7 +4502,7 @@ export const MetaApiFactory = function (configuration?: Configuration, basePath?
         /**
          * List usable models with their documented input/output limits.  Use this to pick a model and craft a prompt that fits: each entry\'s ``limits`` carries the input modalities accepted, the max prompt length, the max output count, supported sizes/durations, and per-role support flags (image-to-image, first/last frame, reference audio, lyrics, ...). The same catalogue drives auto-routing when a request omits ``model``.
          * @summary List Model Limits
-         * @param {ListModelLimitsModalityEnum} [modality] Filter models by output modality.
+         * @param {ListModelLimitsModalityEnum} [modality] Filter models by modality (what the model makes; &#x60;transcription&#x60;: transcripts).
          * @param {string | null} [authorization] Bearer token: \&quot;Bearer &lt;api-key&gt;\&quot;.
          * @param {string | null} [xRequestId] Client-supplied request id (echoed back).
          * @param {string | null} [ifNoneMatch] Previously returned ETag; unchanged resources return 304.
@@ -4361,7 +4515,7 @@ export const MetaApiFactory = function (configuration?: Configuration, basePath?
         /**
          * 
          * @summary List Models
-         * @param {ListModelsModalityEnum} [modality] Filter models by output modality.
+         * @param {ListModelsModalityEnum} [modality] Filter models by modality (what the model makes; &#x60;transcription&#x60;: transcripts).
          * @param {string | null} [authorization] Bearer token: \&quot;Bearer &lt;api-key&gt;\&quot;.
          * @param {string | null} [xRequestId] Client-supplied request id (echoed back).
          * @param {string | null} [ifNoneMatch] Previously returned ETag; unchanged resources return 304.
@@ -4401,7 +4555,7 @@ export class MetaApi extends BaseAPI {
     /**
      * List usable models with their documented input/output limits.  Use this to pick a model and craft a prompt that fits: each entry\'s ``limits`` carries the input modalities accepted, the max prompt length, the max output count, supported sizes/durations, and per-role support flags (image-to-image, first/last frame, reference audio, lyrics, ...). The same catalogue drives auto-routing when a request omits ``model``.
      * @summary List Model Limits
-     * @param {ListModelLimitsModalityEnum} [modality] Filter models by output modality.
+     * @param {ListModelLimitsModalityEnum} [modality] Filter models by modality (what the model makes; &#x60;transcription&#x60;: transcripts).
      * @param {string | null} [authorization] Bearer token: \&quot;Bearer &lt;api-key&gt;\&quot;.
      * @param {string | null} [xRequestId] Client-supplied request id (echoed back).
      * @param {string | null} [ifNoneMatch] Previously returned ETag; unchanged resources return 304.
@@ -4415,7 +4569,7 @@ export class MetaApi extends BaseAPI {
     /**
      * 
      * @summary List Models
-     * @param {ListModelsModalityEnum} [modality] Filter models by output modality.
+     * @param {ListModelsModalityEnum} [modality] Filter models by modality (what the model makes; &#x60;transcription&#x60;: transcripts).
      * @param {string | null} [authorization] Bearer token: \&quot;Bearer &lt;api-key&gt;\&quot;.
      * @param {string | null} [xRequestId] Client-supplied request id (echoed back).
      * @param {string | null} [ifNoneMatch] Previously returned ETag; unchanged resources return 304.
@@ -4432,6 +4586,7 @@ export const ListModelLimitsModalityEnum = {
     Video: 'video',
     Music: 'music',
     Audio: 'audio',
+    Transcription: 'transcription',
 } as const;
 export type ListModelLimitsModalityEnum = typeof ListModelLimitsModalityEnum[keyof typeof ListModelLimitsModalityEnum];
 export const ListModelsModalityEnum = {
@@ -4439,6 +4594,7 @@ export const ListModelsModalityEnum = {
     Video: 'video',
     Music: 'music',
     Audio: 'audio',
+    Transcription: 'transcription',
 } as const;
 export type ListModelsModalityEnum = typeof ListModelsModalityEnum[keyof typeof ListModelsModalityEnum];
 
@@ -5289,6 +5445,271 @@ export class ProxyApi extends BaseAPI {
      */
     public proxyRequestPut(domain: string, path: string, options?: RawAxiosRequestConfig) {
         return ProxyApiFp(this.configuration).proxyRequestPut(domain, path, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+
+
+/**
+ * TranscriptionApi - axios parameter creator
+ */
+export const TranscriptionApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * 
+         * @summary Create a transcription task
+         * @param {TranscriptionRequest} transcriptionRequest 
+         * @param {string | null} [idempotencyKey] Client-generated key used to safely retry this create request. Reuse with a different body returns 409.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createTranscription: async (transcriptionRequest: TranscriptionRequest, idempotencyKey?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'transcriptionRequest' is not null or undefined
+            assertParamExists('createTranscription', 'transcriptionRequest', transcriptionRequest)
+            const localVarPath = `/v1/transcriptions`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json,application/problem+json';
+
+            if (idempotencyKey != null) {
+                localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
+            }
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(transcriptionRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Estimate a transcription request
+         * @param {TranscriptionRequest} transcriptionRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        estimateTranscription: async (transcriptionRequest: TranscriptionRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'transcriptionRequest' is not null or undefined
+            assertParamExists('estimateTranscription', 'transcriptionRequest', transcriptionRequest)
+            const localVarPath = `/v1/transcriptions/estimate`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json,application/problem+json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(transcriptionRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Retrieve a transcription task
+         * @param {string} transcriptionId Opaque transcription id.
+         * @param {string | null} [ifNoneMatch] Previously returned ETag; unchanged resources return 304.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTranscription: async (transcriptionId: string, ifNoneMatch?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'transcriptionId' is not null or undefined
+            assertParamExists('getTranscription', 'transcriptionId', transcriptionId)
+            const localVarPath = `/v1/transcriptions/{transcription_id}`
+                .replace('{transcription_id}', encodeURIComponent(String(transcriptionId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json,application/problem+json';
+
+            if (ifNoneMatch != null) {
+                localVarHeaderParameter['If-None-Match'] = String(ifNoneMatch);
+            }
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * TranscriptionApi - functional programming interface
+ */
+export const TranscriptionApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = TranscriptionApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * 
+         * @summary Create a transcription task
+         * @param {TranscriptionRequest} transcriptionRequest 
+         * @param {string | null} [idempotencyKey] Client-generated key used to safely retry this create request. Reuse with a different body returns 409.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async createTranscription(transcriptionRequest: TranscriptionRequest, idempotencyKey?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TranscriptionTaskResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.createTranscription(transcriptionRequest, idempotencyKey, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TranscriptionApi.createTranscription']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Estimate a transcription request
+         * @param {TranscriptionRequest} transcriptionRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async estimateTranscription(transcriptionRequest: TranscriptionRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EstimateResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.estimateTranscription(transcriptionRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TranscriptionApi.estimateTranscription']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Retrieve a transcription task
+         * @param {string} transcriptionId Opaque transcription id.
+         * @param {string | null} [ifNoneMatch] Previously returned ETag; unchanged resources return 304.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getTranscription(transcriptionId: string, ifNoneMatch?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TranscriptionTaskResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTranscription(transcriptionId, ifNoneMatch, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TranscriptionApi.getTranscription']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * TranscriptionApi - factory interface
+ */
+export const TranscriptionApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = TranscriptionApiFp(configuration)
+    return {
+        /**
+         * 
+         * @summary Create a transcription task
+         * @param {TranscriptionRequest} transcriptionRequest 
+         * @param {string | null} [idempotencyKey] Client-generated key used to safely retry this create request. Reuse with a different body returns 409.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createTranscription(transcriptionRequest: TranscriptionRequest, idempotencyKey?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<TranscriptionTaskResponse> {
+            return localVarFp.createTranscription(transcriptionRequest, idempotencyKey, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Estimate a transcription request
+         * @param {TranscriptionRequest} transcriptionRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        estimateTranscription(transcriptionRequest: TranscriptionRequest, options?: RawAxiosRequestConfig): AxiosPromise<EstimateResponse> {
+            return localVarFp.estimateTranscription(transcriptionRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Retrieve a transcription task
+         * @param {string} transcriptionId Opaque transcription id.
+         * @param {string | null} [ifNoneMatch] Previously returned ETag; unchanged resources return 304.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTranscription(transcriptionId: string, ifNoneMatch?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<TranscriptionTaskResponse> {
+            return localVarFp.getTranscription(transcriptionId, ifNoneMatch, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * TranscriptionApi - object-oriented interface
+ */
+export class TranscriptionApi extends BaseAPI {
+    /**
+     * 
+     * @summary Create a transcription task
+     * @param {TranscriptionRequest} transcriptionRequest 
+     * @param {string | null} [idempotencyKey] Client-generated key used to safely retry this create request. Reuse with a different body returns 409.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public createTranscription(transcriptionRequest: TranscriptionRequest, idempotencyKey?: string | null, options?: RawAxiosRequestConfig) {
+        return TranscriptionApiFp(this.configuration).createTranscription(transcriptionRequest, idempotencyKey, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Estimate a transcription request
+     * @param {TranscriptionRequest} transcriptionRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public estimateTranscription(transcriptionRequest: TranscriptionRequest, options?: RawAxiosRequestConfig) {
+        return TranscriptionApiFp(this.configuration).estimateTranscription(transcriptionRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Retrieve a transcription task
+     * @param {string} transcriptionId Opaque transcription id.
+     * @param {string | null} [ifNoneMatch] Previously returned ETag; unchanged resources return 304.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public getTranscription(transcriptionId: string, ifNoneMatch?: string | null, options?: RawAxiosRequestConfig) {
+        return TranscriptionApiFp(this.configuration).getTranscription(transcriptionId, ifNoneMatch, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
