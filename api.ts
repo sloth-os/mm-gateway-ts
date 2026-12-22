@@ -34,6 +34,10 @@ export interface AudioOutput {
      * Absolute media URI. Inline media uses a base64 data URI.
      */
     'uri': string;
+    /**
+     * With `timestamps: word`: each word, timed from the start of the audio. Absent when the provider returned no usable timings.
+     */
+    'words'?: Array<SpokenWord> | null;
 }
 export interface AudioParameters {
     'bitrate_kbps'?: number | null;
@@ -44,6 +48,10 @@ export interface AudioParameters {
     'sample_rate_hz'?: number | null;
     'seed'?: number | null;
     'speed'?: number | null;
+    /**
+     * `word`: the output says when each word is spoken (`outputs[].words`). Only models with `supports_word_timestamps` take it.
+     */
+    'timestamps'?: AudioParametersTimestampsEnum | null;
     /**
      * A gateway voice id from GET /v1/voices.
      */
@@ -66,6 +74,11 @@ export const AudioParametersFileFormatEnum = {
 } as const;
 
 export type AudioParametersFileFormatEnum = typeof AudioParametersFileFormatEnum[keyof typeof AudioParametersFileFormatEnum];
+export const AudioParametersTimestampsEnum = {
+    Word: 'word',
+} as const;
+
+export type AudioParametersTimestampsEnum = typeof AudioParametersTimestampsEnum[keyof typeof AudioParametersTimestampsEnum];
 
 export interface AudioRequest {
     'input': Array<TextInput>;
@@ -1068,6 +1081,16 @@ export interface SelectionHealth {
     'model': string | null;
     'rate_limited': boolean;
     'success_rate': number | null;
+}
+export interface SpokenWord {
+    [key: string]: any;
+
+    'end_seconds': number;
+    'start_seconds': number;
+    /**
+     * The word as the text writes it, with the punctuation that touches it.
+     */
+    'text': string;
 }
 export interface TaskError {
     [key: string]: any;

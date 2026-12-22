@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **mime_type** | **string** |  | [optional] [default to undefined]
 **sample_rate_hz** | **number** |  | [optional] [default to undefined]
 **uri** | **string** | Absolute media URI. Inline media uses a base64 data URI. | [default to undefined]
+**words** | [**Array&lt;SpokenWord&gt;**](SpokenWord.md) | With &#x60;timestamps: word&#x60;: each word, timed from the start of the audio. Absent when the provider returned no usable timings. | [optional] [default to undefined]
 
 ## Example
 
@@ -22,6 +23,7 @@ const instance: AudioOutput = {
     mime_type,
     sample_rate_hz,
     uri,
+    words,
 };
 ```
 

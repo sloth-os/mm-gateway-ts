@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **sample_rate_hz** | **number** |  | [optional] [default to undefined]
 **seed** | **number** |  | [optional] [default to undefined]
 **speed** | **number** |  | [optional] [default to undefined]
+**timestamps** | **string** | &#x60;word&#x60;: the output says when each word is spoken (&#x60;outputs[].words&#x60;). Only models with &#x60;supports_word_timestamps&#x60; take it. | [optional] [default to undefined]
 **voice** | **string** | A gateway voice id from GET /v1/voices. | [optional] [default to 'default']
 
 ## Example
@@ -29,6 +30,7 @@ const instance: AudioParameters = {
     sample_rate_hz,
     seed,
     speed,
+    timestamps,
     voice,
 };
 ```
