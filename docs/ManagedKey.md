@@ -20,9 +20,13 @@ Name | Type | Description | Notes
 **default_video_tag** | **string** |  | [optional] [default to undefined]
 **deny_tags** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **enabled** | **boolean** |  | [optional] [default to true]
+**expires_at** | **string** | Reject new requests at or after this timestamp. Include Z or a UTC offset. | [optional] [default to undefined]
 **extra** | **{ [key: string]: any; }** |  | [optional] [default to undefined]
 **id** | **string** |  | [default to undefined]
 **key** | **string** |  | [default to undefined]
+**rate_limit_rpm** | **number** | Maximum requests in a rolling 60-second window. | [optional] [default to undefined]
+**total_cost_limit_usd** | **number** | Lifetime generation spend cap, including reservations. | [optional] [default to undefined]
+**total_request_limit** | **number** | Lifetime number of generation and proxy requests. | [optional] [default to undefined]
 
 ## Example
 
@@ -45,9 +49,13 @@ const instance: ManagedKey = {
     default_video_tag,
     deny_tags,
     enabled,
+    expires_at,
     extra,
     id,
     key,
+    rate_limit_rpm,
+    total_cost_limit_usd,
+    total_request_limit,
 };
 ```
 

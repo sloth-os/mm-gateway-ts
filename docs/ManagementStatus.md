@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **status** | **string** |  | [optional] [default to StatusEnum_Ok]
 **tasks_by_status** | **{ [key: string]: number; }** |  | [default to undefined]
 **uptime_seconds** | **number** |  | [default to undefined]
+**usage_persistent** | **boolean** |  | [default to undefined]
 **version** | **string** |  | [default to undefined]
 
 ## Example
@@ -35,6 +36,7 @@ const instance: ManagementStatus = {
     status,
     tasks_by_status,
     uptime_seconds,
+    usage_persistent,
     version,
 };
 ```

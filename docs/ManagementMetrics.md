@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **counters** | [**Array&lt;CounterSample&gt;**](CounterSample.md) |  | [default to undefined]
 **enabled** | **boolean** |  | [default to undefined]
 **histograms** | [**Array&lt;HistogramSample&gt;**](HistogramSample.md) |  | [default to undefined]
+**resources** | [**Array&lt;ResourceMetrics&gt;**](ResourceMetrics.md) |  | [default to undefined]
 **selection** | [**Array&lt;SelectionHealth&gt;**](SelectionHealth.md) |  | [default to undefined]
 
 ## Example
@@ -21,6 +22,7 @@ const instance: ManagementMetrics = {
     counters,
     enabled,
     histograms,
+    resources,
     selection,
 };
 ```

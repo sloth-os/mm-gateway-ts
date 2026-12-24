@@ -4,7 +4,7 @@ All URIs are relative to *http://localhost*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
-|[**getUsage**](#getusage) | **GET** /v1/usage | Spend and budgets of the authenticated key|
+|[**getUsage**](#getusage) | **GET** /v1/usage | Spend and request quotas of the authenticated key|
 
 # **getUsage**
 > UsageResponse getUsage()
@@ -52,9 +52,9 @@ const { status, data } = await apiInstance.getUsage(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Spend, reservations and budgets for the current period. |  -  |
+|**200** | Current and lifetime spend, reservations and request limits. |  -  |
 |**400** | Invalid request (invalid_request_error / unsupported_feature). |  -  |
-|**401** | Missing or unknown API key (unauthorized). |  -  |
+|**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 |**403** | Key not allowed to perform the request (forbidden). |  -  |
 |**404** | Model or task not found. |  -  |
 |**422** | Validation Error |  -  |

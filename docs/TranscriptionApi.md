@@ -60,11 +60,13 @@ const { status, data } = await apiInstance.createTranscription(
 |-------------|-------------|------------------|
 |**202** | Transcription accepted. |  * ETag - Version identifier for conditional polling. <br>  * Idempotency-Replayed - true when the response replays an earlier create request. <br>  * Link - Canonical task URL with rel&#x3D;\&quot;self\&quot;. <br>  * Location - Canonical URL of the created task resource. <br>  * Retry-After - Suggested number of seconds before polling again. <br>  |
 |**400** | Invalid request (invalid_request_error / unsupported_feature). |  -  |
-|**401** | Missing or unknown API key (unauthorized). |  -  |
+|**401** | Missing, unknown or expired API key (unauthorized). |  -  |
+|**402** | The estimated cost exceeds the remaining key or scope budget. |  -  |
 |**403** | Key not allowed to perform the request (forbidden). |  -  |
 |**404** | Model or task not found. |  -  |
 |**409** | Idempotency key conflicts with an earlier request. |  -  |
 |**422** | Validation Error |  -  |
+|**429** | Total request limit or rolling per-minute limit reached. |  * Retry-After - Suggested number of seconds before polling again. <br>  |
 |**502** | Generation service returned an error. |  -  |
 |**503** | No usable generation service is configured. |  -  |
 |**504** | Generation service timed out. |  -  |
@@ -120,7 +122,7 @@ const { status, data } = await apiInstance.estimateTranscription(
 |-------------|-------------|------------------|
 |**200** | How auto mode would route the request, and its estimated cost. |  -  |
 |**400** | Invalid request (invalid_request_error / unsupported_feature). |  -  |
-|**401** | Missing or unknown API key (unauthorized). |  -  |
+|**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 |**403** | Key not allowed to perform the request (forbidden). |  -  |
 |**404** | Model or task not found. |  -  |
 |**422** | Validation Error |  -  |
@@ -182,7 +184,7 @@ const { status, data } = await apiInstance.getTranscription(
 |**200** | Current transcription state. |  * ETag - Version identifier for conditional polling. <br>  * Link - Canonical task URL with rel&#x3D;\&quot;self\&quot;. <br>  * Retry-After - Suggested number of seconds before polling again. <br>  |
 |**304** | Unchanged transcription. |  -  |
 |**400** | Invalid request (invalid_request_error / unsupported_feature). |  -  |
-|**401** | Missing or unknown API key (unauthorized). |  -  |
+|**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 |**403** | Key not allowed to perform the request (forbidden). |  -  |
 |**404** | Model or task not found. |  -  |
 |**422** | Validation Error |  -  |

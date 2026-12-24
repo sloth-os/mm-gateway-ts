@@ -100,7 +100,7 @@ Class | Method | HTTP request | Description
 *TranscriptionApi* | [**createTranscription**](docs/TranscriptionApi.md#createtranscription) | **POST** /v1/transcriptions | Create a transcription task
 *TranscriptionApi* | [**estimateTranscription**](docs/TranscriptionApi.md#estimatetranscription) | **POST** /v1/transcriptions/estimate | Estimate a transcription request
 *TranscriptionApi* | [**getTranscription**](docs/TranscriptionApi.md#gettranscription) | **GET** /v1/transcriptions/{transcription_id} | Retrieve a transcription task
-*UsageApi* | [**getUsage**](docs/UsageApi.md#getusage) | **GET** /v1/usage | Spend and budgets of the authenticated key
+*UsageApi* | [**getUsage**](docs/UsageApi.md#getusage) | **GET** /v1/usage | Spend and request quotas of the authenticated key
 *VideosApi* | [**createVideo**](docs/VideosApi.md#createvideo) | **POST** /v1/videos | Create a video task
 *VideosApi* | [**estimateVideo**](docs/VideosApi.md#estimatevideo) | **POST** /v1/videos/estimate | Estimate a video request
 *VideosApi* | [**getVideo**](docs/VideosApi.md#getvideo) | **GET** /v1/videos/{video_id} | Retrieve a video task
@@ -168,7 +168,9 @@ Class | Method | HTTP request | Description
  - [ProblemDetail](docs/ProblemDetail.md)
  - [ProxyAccount](docs/ProxyAccount.md)
  - [ProxyRuntime](docs/ProxyRuntime.md)
+ - [RequestUsage](docs/RequestUsage.md)
  - [ResourceLinks](docs/ResourceLinks.md)
+ - [ResourceMetrics](docs/ResourceMetrics.md)
  - [RoutingAdjustment](docs/RoutingAdjustment.md)
  - [RoutingDirective](docs/RoutingDirective.md)
  - [RoutingInfo](docs/RoutingInfo.md)

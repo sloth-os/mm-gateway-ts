@@ -75,7 +75,7 @@ const { status, data } = await apiInstance.deleteManagementBackend(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
-|**401** | Missing or unknown API key (unauthorized). |  -  |
+|**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 |**404** | Model or task not found. |  -  |
 |**412** | Configuration changed; reload before saving. |  -  |
 |**422** | Validation Error |  -  |
@@ -134,7 +134,7 @@ const { status, data } = await apiInstance.deleteManagementKey(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
-|**401** | Missing or unknown API key (unauthorized). |  -  |
+|**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 |**404** | Model or task not found. |  -  |
 |**412** | Configuration changed; reload before saving. |  -  |
 |**422** | Validation Error |  -  |
@@ -194,7 +194,7 @@ const { status, data } = await apiInstance.deleteManagementPlugin(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
-|**401** | Missing or unknown API key (unauthorized). |  -  |
+|**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 |**404** | Model or task not found. |  -  |
 |**412** | Configuration changed; reload before saving. |  -  |
 |**422** | Validation Error |  -  |
@@ -253,7 +253,7 @@ const { status, data } = await apiInstance.deleteManagementProxy(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
-|**401** | Missing or unknown API key (unauthorized). |  -  |
+|**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 |**404** | Model or task not found. |  -  |
 |**412** | Configuration changed; reload before saving. |  -  |
 |**422** | Validation Error |  -  |
@@ -311,7 +311,7 @@ const { status, data } = await apiInstance.discoverManagementBackendModels(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
-|**401** | Missing or unknown API key (unauthorized). |  -  |
+|**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 |**404** | Model or task not found. |  -  |
 |**422** | Validation Error |  -  |
 |**503** | No usable generation service is configured. |  -  |
@@ -365,7 +365,7 @@ const { status, data } = await apiInstance.getManagementBuiltinModels(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
-|**401** | Missing or unknown API key (unauthorized). |  -  |
+|**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 |**404** | Model or task not found. |  -  |
 |**422** | Validation Error |  -  |
 |**503** | No usable generation service is configured. |  -  |
@@ -412,7 +412,7 @@ This endpoint does not have any parameters.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
-|**401** | Missing or unknown API key (unauthorized). |  -  |
+|**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 |**404** | Model or task not found. |  -  |
 |**422** | Request validation failed or a task failed. |  -  |
 |**503** | No usable generation service is configured. |  -  |
@@ -459,7 +459,7 @@ This endpoint does not have any parameters.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
-|**401** | Missing or unknown API key (unauthorized). |  -  |
+|**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 |**404** | Model or task not found. |  -  |
 |**422** | Request validation failed or a task failed. |  -  |
 |**503** | No usable generation service is configured. |  -  |
@@ -507,7 +507,7 @@ This endpoint does not have any parameters.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
-|**401** | Missing or unknown API key (unauthorized). |  -  |
+|**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 |**404** | Model or task not found. |  -  |
 |**422** | Request validation failed or a task failed. |  -  |
 |**503** | No usable generation service is configured. |  -  |
@@ -554,7 +554,7 @@ This endpoint does not have any parameters.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
-|**401** | Missing or unknown API key (unauthorized). |  -  |
+|**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 |**404** | Model or task not found. |  -  |
 |**422** | Request validation failed or a task failed. |  -  |
 |**503** | No usable generation service is configured. |  -  |
@@ -613,7 +613,7 @@ const { status, data } = await apiInstance.installManagementGitHubPlugin(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
-|**401** | Missing or unknown API key (unauthorized). |  -  |
+|**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 |**404** | Model or task not found. |  -  |
 |**412** | Configuration changed; reload before saving. |  -  |
 |**422** | Validation Error |  -  |
@@ -684,7 +684,7 @@ const { status, data } = await apiInstance.listManagementTasks(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
-|**401** | Missing or unknown API key (unauthorized). |  -  |
+|**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 |**404** | Model or task not found. |  -  |
 |**422** | Validation Error |  -  |
 |**503** | No usable generation service is configured. |  -  |
@@ -738,7 +738,7 @@ const { status, data } = await apiInstance.listManagementUsage(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
-|**401** | Missing or unknown API key (unauthorized). |  -  |
+|**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 |**404** | Model or task not found. |  -  |
 |**422** | Validation Error |  -  |
 |**503** | No usable generation service is configured. |  -  |
@@ -799,7 +799,7 @@ const { status, data } = await apiInstance.putManagementBackend(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
-|**401** | Missing or unknown API key (unauthorized). |  -  |
+|**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 |**404** | Model or task not found. |  -  |
 |**412** | Configuration changed; reload before saving. |  -  |
 |**422** | Validation Error |  -  |
@@ -862,7 +862,7 @@ const { status, data } = await apiInstance.putManagementKey(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
-|**401** | Missing or unknown API key (unauthorized). |  -  |
+|**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 |**404** | Model or task not found. |  -  |
 |**412** | Configuration changed; reload before saving. |  -  |
 |**422** | Validation Error |  -  |
@@ -926,7 +926,7 @@ const { status, data } = await apiInstance.putManagementPlugin(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
-|**401** | Missing or unknown API key (unauthorized). |  -  |
+|**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 |**404** | Model or task not found. |  -  |
 |**412** | Configuration changed; reload before saving. |  -  |
 |**422** | Validation Error |  -  |
@@ -989,7 +989,7 @@ const { status, data } = await apiInstance.putManagementProxy(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
-|**401** | Missing or unknown API key (unauthorized). |  -  |
+|**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 |**404** | Model or task not found. |  -  |
 |**412** | Configuration changed; reload before saving. |  -  |
 |**422** | Validation Error |  -  |
@@ -1049,7 +1049,7 @@ const { status, data } = await apiInstance.reloadManagementPlugin(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
-|**401** | Missing or unknown API key (unauthorized). |  -  |
+|**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 |**404** | Model or task not found. |  -  |
 |**412** | Configuration changed; reload before saving. |  -  |
 |**422** | Validation Error |  -  |
@@ -1109,7 +1109,7 @@ const { status, data } = await apiInstance.replaceManagementConfig(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
-|**401** | Missing or unknown API key (unauthorized). |  -  |
+|**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 |**404** | Model or task not found. |  -  |
 |**412** | Configuration changed; reload before saving. |  -  |
 |**422** | Validation Error |  -  |
@@ -1169,7 +1169,7 @@ const { status, data } = await apiInstance.updateManagementGitHubPlugin(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
-|**401** | Missing or unknown API key (unauthorized). |  -  |
+|**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 |**404** | Model or task not found. |  -  |
 |**412** | Configuration changed; reload before saving. |  -  |
 |**422** | Validation Error |  -  |

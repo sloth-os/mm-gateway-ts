@@ -461,9 +461,25 @@ export interface ManagedKey {
     'default_video_tag'?: string | null;
     'deny_tags'?: Array<string>;
     'enabled'?: boolean;
+    /**
+     * Reject new requests at or after this timestamp. Include Z or a UTC offset.
+     */
+    'expires_at'?: string | null;
     'extra'?: { [key: string]: any; };
     'id': string;
     'key': string;
+    /**
+     * Maximum requests in a rolling 60-second window.
+     */
+    'rate_limit_rpm'?: number | null;
+    /**
+     * Lifetime generation spend cap, including reservations.
+     */
+    'total_cost_limit_usd'?: number | null;
+    /**
+     * Lifetime number of generation and proxy requests.
+     */
+    'total_request_limit'?: number | null;
 }
 export interface ManagedProxy {
     'accounts'?: Array<ProxyAccount>;
@@ -502,9 +518,15 @@ export const ManagedRoutingProfileOptimizeEnum = {
 export type ManagedRoutingProfileOptimizeEnum = typeof ManagedRoutingProfileOptimizeEnum[keyof typeof ManagedRoutingProfileOptimizeEnum];
 
 export interface ManagedTask {
+    'account'?: string | null;
+    'attempts'?: number | null;
     'backend': string;
     'completed_at'?: number | null;
+    'cost_usd'?: number | null;
     'created_at': number;
+    'duration_s'?: number | null;
+    'estimated_cost_usd'?: number | null;
+    'fallback'?: boolean;
     'id': string;
     'modality': ManagedTaskModalityEnum;
     'model': string;
@@ -567,6 +589,7 @@ export interface ManagementMetrics {
     'counters': Array<CounterSample>;
     'enabled': boolean;
     'histograms': Array<HistogramSample>;
+    'resources': Array<ResourceMetrics>;
     'selection': Array<SelectionHealth>;
 }
 export interface ManagementStatus {
@@ -581,6 +604,7 @@ export interface ManagementStatus {
     'status'?: ManagementStatusStatusEnum;
     'tasks_by_status': { [key: string]: number; };
     'uptime_seconds': number;
+    'usage_persistent': boolean;
     'version': string;
 }
 
@@ -991,6 +1015,20 @@ export interface ProxyRuntime {
     'domain': string;
     'enabled': boolean;
 }
+/**
+ * Admitted creates and proxy requests, counted once across upstream retries.
+ */
+export interface RequestUsage {
+    [key: string]: any;
+
+    'last_minute': number;
+    'limit'?: number | null;
+    'rate_limit_rpm'?: number | null;
+    'rate_remaining'?: number | null;
+    'remaining'?: number | null;
+    'retry_after_seconds'?: number | null;
+    'used': number;
+}
 export interface ResourceLinks {
     [key: string]: any;
 
@@ -999,6 +1037,39 @@ export interface ResourceLinks {
      */
     'self': string;
 }
+/**
+ * One process lifetime aggregate. A parent identifies the account owner or model modality.
+ */
+export interface ResourceMetrics {
+    'failed': number;
+    'in_flight': number;
+    'kind': ResourceMetricsKindEnum;
+    'last_seen': number | null;
+    'mean_duration_s': number | null;
+    'name': string;
+    'parent': string | null;
+    'rejected': number;
+    'requests': number;
+    'spent_usd': number;
+    'succeeded': number;
+}
+
+export const ResourceMetricsKindEnum = {
+    Key: 'key',
+    Backend: 'backend',
+    Account: 'account',
+    Model: 'model',
+    Alias: 'alias',
+    Modality: 'modality',
+    Profile: 'profile',
+    Proxy: 'proxy',
+    ProxyAccount: 'proxy_account',
+    Plugin: 'plugin',
+    Route: 'route',
+} as const;
+
+export type ResourceMetricsKindEnum = typeof ResourceMetricsKindEnum[keyof typeof ResourceMetricsKindEnum];
+
 /**
  * What the backend that served a task could not carry as asked (docs/design/unification.md#best-effort).
  */
@@ -1305,17 +1376,24 @@ export const UsagePeriodKindEnum = {
 export type UsagePeriodKindEnum = typeof UsagePeriodKindEnum[keyof typeof UsagePeriodKindEnum];
 
 /**
- * Spend, reservations and budgets of the authenticated key.
+ * Period and lifetime spend, reservations and request quotas of the authenticated key.
  */
 export interface UsageResponse {
     [key: string]: any;
 
     'currency'?: UsageResponseCurrencyEnum;
+    'expired'?: boolean;
+    /**
+     * The key\'s expiry time in UTC, when configured.
+     */
+    'expires_at'?: string | null;
     'key': BudgetState;
     'models'?: Array<ModelSpend>;
     'object'?: UsageResponseObjectEnum;
     'period': UsagePeriod;
+    'requests': RequestUsage;
     'scopes'?: Array<BudgetState>;
+    'total': BudgetState;
 }
 
 export const UsageResponseCurrencyEnum = {
@@ -5745,7 +5823,7 @@ export const UsageApiAxiosParamCreator = function (configuration?: Configuration
     return {
         /**
          * 
-         * @summary Spend and budgets of the authenticated key
+         * @summary Spend and request quotas of the authenticated key
          * @param {string | null} [scope] Report only this budget scope.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -5793,7 +5871,7 @@ export const UsageApiFp = function(configuration?: Configuration) {
     return {
         /**
          * 
-         * @summary Spend and budgets of the authenticated key
+         * @summary Spend and request quotas of the authenticated key
          * @param {string | null} [scope] Report only this budget scope.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -5815,7 +5893,7 @@ export const UsageApiFactory = function (configuration?: Configuration, basePath
     return {
         /**
          * 
-         * @summary Spend and budgets of the authenticated key
+         * @summary Spend and request quotas of the authenticated key
          * @param {string | null} [scope] Report only this budget scope.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -5832,7 +5910,7 @@ export const UsageApiFactory = function (configuration?: Configuration, basePath
 export class UsageApi extends BaseAPI {
     /**
      * 
-     * @summary Spend and budgets of the authenticated key
+     * @summary Spend and request quotas of the authenticated key
      * @param {string | null} [scope] Report only this budget scope.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
