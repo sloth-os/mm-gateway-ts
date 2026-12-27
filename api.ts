@@ -134,6 +134,10 @@ export interface BackendCredential {
 }
 export interface BackendModelCatalog {
     'models': { [key: string]: Array<string>; };
+    /**
+     * Upstream IDs for extra.voice_design_model. Omitted when voice design is unsupported. An empty list means the provider has no named built-in design model.
+     */
+    'voice_design_models'?: Array<string> | null;
 }
 export interface BackendModelDiscovery {
     'data': Array<DiscoveredModel>;
