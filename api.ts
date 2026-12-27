@@ -135,7 +135,7 @@ export interface BackendCredential {
 export interface BackendModelCatalog {
     'models': { [key: string]: Array<string>; };
     /**
-     * Upstream IDs for extra.voice_design_model. Omitted when voice design is unsupported. An empty list means the provider has no named built-in design model.
+     * Upstream IDs for models.voice_design. Omitted when voice design is unsupported. An empty list means the provider has no named built-in design model.
      */
     'voice_design_models'?: Array<string> | null;
 }
@@ -428,7 +428,7 @@ export interface ManagedBackend {
      */
     'model_aliases'?: object;
     /**
-     * Active model allowlist by modality. Null uses provider defaults; {} disables all models.
+     * Active model allowlist by modality. Null uses provider defaults. {} disables all models. An optional voice_design list restricts upstream voice design IDs for active audio models.
      */
     'models'?: { [key: string]: Array<string>; } | null;
     'name': string;

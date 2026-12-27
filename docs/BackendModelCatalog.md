@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **models** | **{ [key: string]: Array&lt;string&gt;; }** |  | [default to undefined]
-**voice_design_models** | **Array&lt;string&gt;** | Upstream IDs for extra.voice_design_model. Omitted when voice design is unsupported. An empty list means the provider has no named built-in design model. | [optional] [default to undefined]
+**voice_design_models** | **Array&lt;string&gt;** | Upstream IDs for models.voice_design. Omitted when voice design is unsupported. An empty list means the provider has no named built-in design model. | [optional] [default to undefined]
 
 ## Example
 
