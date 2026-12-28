@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **enabled** | **boolean** |  | [optional] [default to true]
 **extra** | **{ [key: string]: any; }** |  | [optional] [default to undefined]
 **model_aliases** | **object** | Public alias to active upstream model id, scoped to this backend. | [optional] [default to undefined]
-**models** | **{ [key: string]: Array&lt;string&gt;; }** | Active model allowlist by modality. Null uses provider defaults. {} disables all models. An optional voice_design list restricts upstream voice design IDs for active audio models. | [optional] [default to undefined]
+**models** | **{ [key: string]: Array&lt;string&gt;; }** | Active model allowlist by modality. Null uses provider defaults. {} disables all models. The optional voice_design list enables design models independently of speech. | [optional] [default to undefined]
 **name** | **string** |  | [default to undefined]
 **tags** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **type** | **string** |  | [default to undefined]
